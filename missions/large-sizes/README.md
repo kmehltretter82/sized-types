@@ -33,6 +33,8 @@ To reproduce the standalone Prove2Me solutions from the checked modules, run
 ```sh
 python3 missions/large-sizes/bundle.py core_soundness > /tmp/LargeSizesCore.lean
 python3 missions/large-sizes/bundle.py parametricity > /tmp/LargeSizesParametricity.lean
+python3 missions/large-sizes/bundle.py proposition_2 > /tmp/LargeSizesProp2.lean
+lake env lean -DautoImplicit=false /tmp/LargeSizesProp2.lean
 lake env lean -DautoImplicit=false /tmp/LargeSizesCore.lean
 lake env lean -DautoImplicit=false /tmp/LargeSizesParametricity.lean
 ```
@@ -84,9 +86,22 @@ identity proofs. The general core theory has no such rule.
 
 ## Quantifier interchange
 
-[Interchange.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/Interchange.lean)
-constructs the bijection on sections for the dependent product and universal
-size quantifier in Proposition 2. It also proves the context swap commutes
-with substitution. Applying the bijection and its inverse to generic
-variables gives both internal arrows. The internal half-adjoint equivalence
-proof, the existential and sum law, and Proposition 3 remain open.
+Prove2Me accepted **Proposition 2** in submission
+`1a9c7ccc-e03d-4534-a537-87046caedc8f`. Both equivalences hold in every
+core theory, including the case of an empty small domain.
+
+* [ProductUniversal.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/ProductUniversal.lean)
+  proves the product and universal quantifier law. The section bijection
+  commutes with substitution. Applied to generic variables, the bijection
+  and its inverse give strictly inverse arrows. Reflexivity supplies both
+  homotopies and the computation rule for path induction gives coherence.
+* [SumExistential.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/SumExistential.lean)
+  proves the sum and existential quantifier law. The two sides have a common
+  context of constructor data. [SmallElimination.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/SmallElimination.lean)
+  uses elimination into small motives to produce the arrows, homotopies
+  and the triangle between paths. This proof uses only `propext`.
+
+[QuantifierReduction.lean](QuantifierReduction.lean) is the accepted reduction
+`d1ab2440-1d1a-4184-bc32-9a4939f85623` of the joint milestone. Proposition 3
+is the remaining dependency. It concerns a fixed small type in an arbitrary
+context and assumes the additional parametricity rules.

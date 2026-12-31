@@ -1,4 +1,4 @@
-import Solutions.LaarakkerOttenVanDenBerg2026.Interchange
+import Solutions.LaarakkerOttenVanDenBerg2026.SumExistential
 import Solutions.LaarakkerOttenVanDenBerg2026.Category
 import Solutions.LaarakkerOttenVanDenBerg2026.ModelFixedPoint
 import Definitions.Def_LaarakkerOttenVanDenBerg2026_EncodingRevision2
@@ -14,4 +14,6 @@ open LaarakkerOttenVanDenBerg2026.V2
 #print axioms Theory.CoreTheory.first_projection_unique
 #print axioms Theory.CoreTheory.contraction_of_coherence
 #print axioms assembly_fixed_point_contraction
-#print axioms Theory.CoreTheory.interchangeAt
+#print axioms Theory.CoreTheory.product_universal
+#print axioms Theory.CoreTheory.sum_existential
+#print axioms Theory.CoreTheory.proposition_2
