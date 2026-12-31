@@ -1,5 +1,5 @@
 import Solutions.LaarakkerOttenVanDenBerg2026.Category
-import Solutions.LaarakkerOttenVanDenBerg2026.Model
+import Solutions.LaarakkerOttenVanDenBerg2026.ModelFixedPoint
 import Definitions.Def_LaarakkerOttenVanDenBerg2026_EncodingRevision2
 
 /-! Checked results for the V2 mission, independent of all open statements. -/
@@ -10,3 +10,6 @@ open LaarakkerOttenVanDenBerg2026.V2
 #print axioms Bounds.existsPiIso
 #print axioms assembly_parametricity
 #print axioms full_model_soundness
+#print axioms Theory.CoreTheory.first_projection_unique
+#print axioms Theory.CoreTheory.contraction_of_coherence
+#print axioms assembly_fixed_point_contraction

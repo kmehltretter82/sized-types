@@ -25,7 +25,7 @@ match the platform definitions. This target imports no open theorem templates.
 | [Bound](../../Solutions/LaarakkerOttenVanDenBerg2026/Bound.lean) | One countable bound suffices for a small family of existential PERs. It gives a uniform tracked isomorphism for the dependent product law, including nonmonotone families. |
 | [Quantifiers](../../Solutions/LaarakkerOttenVanDenBerg2026/Quantifiers.lean) | The three remaining PER isomorphisms have uniform trackers, including the partially defined operation that samples a universal section at zero. |
 | [Realization](../../Solutions/LaarakkerOttenVanDenBerg2026/Realization.lean) and [Existential](../../Solutions/LaarakkerOttenVanDenBerg2026/Existential.lean) | The four specific maps from the mission definitions act on realizers by the programs proved correct above. |
-| [Stable](../../Solutions/LaarakkerOttenVanDenBerg2026/Stable.lean) and [Parametricity](../../Solutions/LaarakkerOttenVanDenBerg2026/Parametricity.lean) | Uniform inverses give internal half-adjoint equivalences, including the coherence witnesses and their substitution laws. |
+| [Stable](../../Solutions/LaarakkerOttenVanDenBerg2026/Stable.lean) and [Parametricity](../../Solutions/LaarakkerOttenVanDenBerg2026/Parametricity.lean) | Uniform inverses give internal half-adjoint equivalences, including the coherence witnesses and their substitution laws. Prove2Me accepted proof `8c5d5a0d-fefb-4928-bf77-93f5cfe0cbdd`. |
 | [Model](../../Solutions/LaarakkerOttenVanDenBerg2026/Model.lean) | The resulting parametric theory realizes all the prescribed operations and is consistent. This proves the first conjunct of the mission goal. |
 
 To reproduce the standalone Prove2Me solutions from the checked modules, run
@@ -46,9 +46,38 @@ from the checked proof build.
 
 The model part combines core soundness with the four canonical parametricity
 equivalences and their substitution laws. The abstract part applies the
-polynomial corollaries of Theorems 11 and 23.
+polynomial corollaries of Theorems 11 and 23. These two theorems are the
+remaining open dependencies of this reduction.
 
 The remaining mission milestones are Lemma 1, Propositions 2–3, the sized
 inductive construction (Lemmas 7–8 and Proposition 10), Theorem 11 and
 Theorem 23. The concrete model's extensional identity proofs cannot be
 used to assume proof irrelevance in those abstract theorems.
+
+## Fixed-point uniqueness
+
+[FixedPoint.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/FixedPoint.lean)
+constructs the center and the comparison of any two solutions in an arbitrary
+core theory. The comparison uses size recursion into the family of pointwise
+paths. Its step concatenates the first unfolding, the action of the step
+function on the restricted path, and the inverse of the second unfolding.
+`comparisonBeta` proves that this comparison satisfies its recursive equation.
+`first_projection_unique` identifies the two underlying sections by function
+extensionality.
+
+[SigmaPath.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/SigmaPath.lean)
+lifts a first-component path to a dependent pair.
+[Contraction.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/Contraction.lean)
+proves that the fixed-point type is stable under substitution, so a path to
+the generic solution suffices for internal contractibility.
+
+The outstanding step in the abstract proof is
+[`EquationCoherence`](../../Solutions/LaarakkerOttenVanDenBerg2026/Coherence.lean).
+The second component obtained by lifting the comparison must be identified
+with the target unfolding witness. The paper's square on page 7 explains
+the role of the recursion equation for the comparison. The formal gap is
+the passage from that equation to the equality of the transported witnesses.
+
+[ModelFixedPoint.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/ModelFixedPoint.lean)
+closes this gap for the K1 assembly model using its proved uniqueness of
+identity proofs. The general core theory has no such rule.
