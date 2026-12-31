@@ -1,10 +1,9 @@
-import Solutions.LaarakkerOttenVanDenBerg2026.SumExistential
-import Solutions.LaarakkerOttenVanDenBerg2026.ConstantUniversal
+import Solutions.LaarakkerOttenVanDenBerg2026.Milestones
 import Solutions.LaarakkerOttenVanDenBerg2026.Category
 import Solutions.LaarakkerOttenVanDenBerg2026.ModelFixedPoint
-import Solutions.LaarakkerOttenVanDenBerg2026.SolutionRetract
+import Solutions.LaarakkerOttenVanDenBerg2026.FullMission
 
-/-! Checked results for the V2 mission, independent of all open statements. -/
+/-! Axiom audit for all six V2 milestones and the main theorem. -/
 
 open LaarakkerOttenVanDenBerg2026.V2
 #print axioms model_category_results
@@ -35,3 +34,13 @@ open LaarakkerOttenVanDenBerg2026.V2
 #print axioms Theory.CoreTheory.solution_retract
 #print axioms Theory.CoreTheory.lemma_7_of_lemma_1
 #print axioms Theory.CoreTheory.inductive_infrastructure_of_lemma_1
+#print axioms Theory.CoreTheory.solution_path
+#print axioms Theory.CoreTheory.lemma_1
+#print axioms lemma_7_sized_initiality
+#print axioms lemmas_7_8_and_prop_10
+#print axioms lemma_1_unique_fix
+#print axioms propositions_2_and_3
+#print axioms theorem_11_inductive_types
+#print axioms theorem_23_coinductive_types
+#print axioms Mission.polynomial_encodings
+#print axioms main_consistency_and_coinductive_encoding

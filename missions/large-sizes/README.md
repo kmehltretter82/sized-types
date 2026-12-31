@@ -1,20 +1,84 @@
 # Constructing (Co)inductive Types via Large Sizes
 
-This is the V2 formalization of [Laarakker, Otten and van den Berg, FSCD 2026](https://doi.org/10.4230/LIPIcs.FSCD.2026.21).
-The [Prove2Me mission](https://prove2.me/missions/Constructing_%28Co%29inductive_Types_via_Large_Sizes_%28Laarakker%2C_Otten_%26_van_den_Berg%2C_FSCD_2026%29) is **open**.
+The [Prove2Me mission](https://prove2.me/missions/e8c57344-ae66-46bc-a43b-910ec1a46ca6)
+for [Laarakker, Otten and van den Berg, FSCD 2026](https://doi.org/10.4230/LIPIcs.FSCD.2026.21)
+was completed on 31 December 2026. All six milestones and the
+[main theorem](https://prove2.me/theorems/0b2588d3-ad31-4887-a32a-7431c5782f6a)
+are proved.
 
-## Reproduce the checked results
+[FullMission.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/FullMission.lean) combines a consistent assembly
+model with polynomial inductive and coinductive encodings in every
+parametric theory. The abstract proofs use internal paths, including paths
+between witnesses of the algebra and coalgebra equations. They do not
+assume uniqueness of identity proofs in the abstract theory.
 
-From the repository root with the pinned Lean and Mathlib versions, run
+| Milestone on Prove2Me | Checked Lean proof |
+| --- | --- |
+| [Lemma 1](https://prove2.me/theorems/c3978ca1-ca83-41fa-83e1-009c927e6428) | [Contractibility of fixed points](../../Solutions/LaarakkerOttenVanDenBerg2026/UniqueFix.lean) |
+| [Propositions 2 and 3](https://prove2.me/theorems/f1c966b1-2d31-4dc8-85b6-7b170b3cd92a) | [Quantifier equivalences](../../Solutions/LaarakkerOttenVanDenBerg2026/Milestones.lean) |
+| [Lemmas 7 and 8 and Proposition 10](https://prove2.me/theorems/ff58a569-cab4-4ef8-aa22-a728e2e1ea71) | [Sized inductive algebras](../../Solutions/LaarakkerOttenVanDenBerg2026/InductiveInfrastructure.lean) |
+| [Theorem 11](https://prove2.me/theorems/11e739f8-4651-4c8a-975e-c38f104fe8ea) | [Inductive types](../../Solutions/LaarakkerOttenVanDenBerg2026/Encodings/Theorem11.lean) |
+| [Theorem 23](https://prove2.me/theorems/0f9af43d-988d-42a8-914b-d1627a83d205) | [Coinductive types](../../Solutions/LaarakkerOttenVanDenBerg2026/Encodings/Theorem23.lean) |
+| [Lemmas 15 and 17 and Proposition 31](https://prove2.me/theorems/02611dd5-3b5f-45a6-bfe2-bed624d1e492) | [Category of assemblies](../../Solutions/LaarakkerOttenVanDenBerg2026/Category.lean) |
+
+## Reproduce the proofs
+
+The repository retains Lean 4.33.1 and Mathlib
+`0df444a360eaa60ab8c11dca51a86af692955474`, the versions used for the
+Prove2Me submissions. For a local check with
+[Leap 4.36-0.20](https://github.com/zksecurity/leap/releases/tag/4.36-0.20)
+and Python 3.9 or later, run these commands from the repository root.
 
 ```sh
-lake exe cache get
-lake build Solutions.LaarakkerOttenVanDenBerg2026.Checked
+python3 missions/large-sizes/bundle.py --check
+work=$(mktemp -d)
+python3 missions/large-sizes/leap/prepare.py "$work/large-sizes"
+cd "$work/large-sizes"
+leap build --wfail +Solutions.LaarakkerOttenVanDenBerg2026.Checked
+leap lean Solutions/LaarakkerOttenVanDenBerg2026/FullMission.lean
 ```
 
-[Checked.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/Checked.lean)
-prints the axiom closures. The three `Revision2` bundles in [Definitions](../../Definitions)
-match the platform definitions. This target imports no open theorem templates.
+[The preparation script](leap/prepare.py) creates a separate project for
+Lean 4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+It downloads source archives from GitHub and checks their [SHA-256 digests](leap/archives.json).
+Use `--archives DIR` to read the same archives offline. The
+[compatibility module](leap/Mathlib/Logic/Basic.lean) re-exports the renamed
+Mathlib import and proves the old forms of `ULift.ext`, `dif_pos` and `dif_neg`
+inside the mission namespace. The three Revision 2 definitions and all
+proofs are copied unchanged.
+
+[Checked.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/Checked.lean) prints the axiom dependencies of the six
+milestones, the main theorem and intermediate results. The encoding theorems
+use only `propext` and `Quot.sound`. The full theorem also uses `Classical.choice`.
+
+## Prove2Me submissions
+
+[Main.lean](Main.lean) is the accepted server reduction
+`4c7c0f56-907a-446c-af59-620d262a679d`. It imports the platform statements
+for the two assembly results and both encoding theorems. All four have
+accepted proofs. The local proof imports their implementations directly.
+The [upload templates](../../uploads/revision2) contain placeholders for
+the server and stay outside the checked import graph.
+
+The `--check` option compares three generated files against the hashes
+of the accepted submissions. To write the individual solutions from
+the repository root, run
+
+```sh
+python3 missions/large-sizes/bundle.py lemma_1_unique_fix > Lemma1.lean
+python3 missions/large-sizes/bundle.py theorem_11_inductive_types > Theorem11.lean
+python3 missions/large-sizes/bundle.py theorem_23_coinductive_types > Theorem23.lean
+```
+
+Each file declares a top-level `solution` and is intended for separate use.
+
+| Result | Accepted submission |
+| --- | --- |
+| Lemma 1 | `44311e41-b38e-41a6-b8e8-691aba559419` |
+| Theorem 11 | `f9e0fe9a-abe9-4b8c-b083-bde6c965807e` |
+| Theorem 23 | `97ab7c78-97b4-4c83-bd90-88ca0af0a55b` |
+
+## Concrete model
 
 | Result | Scope |
 | --- | --- |
@@ -28,35 +92,8 @@ match the platform definitions. This target imports no open theorem templates.
 | [Stable](../../Solutions/LaarakkerOttenVanDenBerg2026/Stable.lean) and [Parametricity](../../Solutions/LaarakkerOttenVanDenBerg2026/Parametricity.lean) | Uniform inverses give internal half-adjoint equivalences, including the coherence witnesses and their substitution laws. Prove2Me accepted proof `8c5d5a0d-fefb-4928-bf77-93f5cfe0cbdd`. |
 | [Model](../../Solutions/LaarakkerOttenVanDenBerg2026/Model.lean) | The resulting parametric theory realizes all the prescribed operations and is consistent. This proves the first conjunct of the mission goal. |
 
-To reproduce the standalone Prove2Me solutions from the checked modules, run
-
-```sh
-python3 missions/large-sizes/bundle.py core_soundness > /tmp/LargeSizesCore.lean
-python3 missions/large-sizes/bundle.py parametricity > /tmp/LargeSizesParametricity.lean
-python3 missions/large-sizes/bundle.py proposition_2 > /tmp/LargeSizesProp2.lean
-python3 missions/large-sizes/bundle.py proposition_3 > /tmp/LargeSizesProp3.lean
-lake env lean -DautoImplicit=false /tmp/LargeSizesProp2.lean
-lake env lean -DautoImplicit=false /tmp/LargeSizesProp3.lean
-lake env lean -DautoImplicit=false /tmp/LargeSizesCore.lean
-lake env lean -DautoImplicit=false /tmp/LargeSizesParametricity.lean
-```
-
-## Main theorem
-
-[Main.lean](Main.lean) is the accepted Prove2Me **reduction** `4c7c0f56-907a-446c-af59-620d262a679d`.
-It imports platform statements. The [upload templates](../../uploads/revision2)
-deliberately have placeholder bodies, even for solved statements. They are separate
-from the checked proof build.
-
-The model part combines core soundness with the four canonical parametricity
-equivalences and their substitution laws. The abstract part applies the
-polynomial corollaries of Theorems 11 and 23. These two theorems are the
-remaining open dependencies of this reduction.
-
-The four remaining mission milestones are Lemma 1, the sized
-inductive construction (only Lemma 7 remains), Theorem 11 and
-Theorem 23. The concrete model's extensional identity proofs cannot be
-used to assume proof irrelevance in those abstract theorems.
+The bundler also accepts `core_soundness`, `parametricity`,
+`proposition_2`, `proposition_3` and `sized_inductive_functoriality`.
 
 ## Fixed-point uniqueness
 
@@ -75,16 +112,12 @@ lifts a first-component path to a dependent pair.
 proves that the fixed-point type is stable under substitution, so a path to
 the generic solution suffices for internal contractibility.
 
-The outstanding step in the abstract proof is
-[`EquationCoherence`](../../Solutions/LaarakkerOttenVanDenBerg2026/Coherence.lean).
-The second component obtained by lifting the comparison must be identified
-with the target unfolding witness. The paper's square on page 7 explains
-the role of the recursion equation for the comparison. The formal gap is
-the passage from that equation to the equality of the transported witnesses.
-
-[ModelFixedPoint.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/ModelFixedPoint.lean)
-closes this gap for the K1 assembly model using its proved uniqueness of
-identity proofs. The general core theory has no such rule.
+[SolutionPaths.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/SolutionPaths.lean) transports the unfolding
+witness along a change of the underlying section. [UniqueFix.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/UniqueFix.lean)
+uses the computation law for the comparison to relate this witness to
+the second solution. The resulting path between pairs proves Lemma 1.
+[ModelFixedPoint.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/ModelFixedPoint.lean) gives a separate proof
+specific to the assembly model.
 
 ## Quantifier interchange
 
@@ -135,7 +168,7 @@ Prove2Me accepted [the functoriality theorem](../../Solutions/LaarakkerOttenVanD
 in submission `40551c93-d4a8-40ba-abc9-ecd327d0241f`. It proves six of the
 seven claims in `InductiveInfrastructure` for any core theory. The
 [accepted reduction](InductiveReduction.lean) `86f9c38a-f263-4f6c-9592-94ab8fa1a171`
-has just one open dependency, Lemma 7.
+uses Lemma 7, now proved from Lemma 1.
 
 | Claim | Checked result |
 | --- | --- |
@@ -144,13 +177,7 @@ has just one open dependency, Lemma 7.
 | Proposition 10 | [ExistentialLaws](../../Solutions/LaarakkerOttenVanDenBerg2026/ExistentialLaws.lean) proves both arrow laws. [ExistentialLift](../../Solutions/LaarakkerOttenVanDenBerg2026/ExistentialLift.lean) uses naturality of the canonical map and the inverse selected by the internally quantified weak-commutation witness. |
 
 Both lifts compute the prescribed underlying arrow. The proofs use the internal
-identity type throughout. The standalone proof depends only on `propext` and
-`Quot.sound`. Reproduce it from the repository root with
-
-```sh
-python3 missions/large-sizes/bundle.py sized_inductive_functoriality > /tmp/SizedFunctoriality.lean
-lake env lean -DautoImplicit=false /tmp/SizedFunctoriality.lean
-```
+identity type throughout. The standalone proof depends only on `propext` and `Quot.sound`.
 
 ### Lemma 7 and fixed-point uniqueness
 
@@ -164,10 +191,25 @@ identifies the underlying arrows of any two morphisms without assuming Lemma 1.
 proves that the complete morphism type is a retract of the type of solutions
 of the fold equation. This includes the proofs of the commuting squares.
 The contraction of the latter type supplied by Lemma 1 therefore suffices.
-The local theorem `inductive_infrastructure_of_lemma_1` makes the dependency
-an explicit hypothesis. The command below produces the platform reduction
-with an import of the mission statement for Lemma 1.
+[InductiveInfrastructure.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/InductiveInfrastructure.lean)
+supplies this proof of Lemma 1 to both Lemma 7 and the joint milestone.
 
-```sh
-python3 missions/large-sizes/bundle.py lemma_7_sized_initiality > /tmp/SizedInitial.lean
-```
+## Theorem 11
+
+[Initial.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/Encodings/Initial.lean) transfers initiality to the
+existential encoding. [Transpose.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/Encodings/Transpose.lean)
+relates arrows on either side of the adjunction, and
+[Square.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/Encodings/Square.lean) transports the full commuting
+square. [Interchange.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/Encodings/Interchange.lean) proves that the
+polynomial functor satisfies the required weak commutation law for
+the specified existential comparison.
+
+## Theorem 23
+
+[SizedTerminal.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/Encodings/SizedTerminal.lean) uses Lemma 1
+to contract the type of sized coalgebra morphisms.
+[Terminal.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/Encodings/Terminal.lean) transfers terminality to the
+universal encoding. [CoPolynomial.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/Encodings/CoPolynomial.lean)
+proves the polynomial comparison invertible. The two polynomial results
+combine in [Combined.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/Encodings/Combined.lean) to give the abstract
+half of the main theorem.

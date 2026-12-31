@@ -6,9 +6,12 @@ Sound type-based termination, modular size-change inference, and computational c
 
 ## Constructing (Co)inductive Types via Large Sizes
 
-The [FSCD 2026 formalization](missions/large-sizes/README.md) uses the revised
-Prove2Me definitions. Lean verifies the full assembly model, its consistency and
-the categorical milestone. The abstract encoding theorems remain open.
+The [FSCD 2026 formalization](missions/large-sizes/README.md) is complete.
+[Prove2Me](https://prove2.me/missions/e8c57344-ae66-46bc-a43b-910ec1a46ca6)
+verified all six milestones and the main theorem. The
+[Lean proof](Solutions/LaarakkerOttenVanDenBerg2026/FullMission.lean) combines
+a consistent assembly model with the polynomial inductive and coinductive
+encodings of Theorems 11 and 23.
 
 ## Highlights & Current Status
 
