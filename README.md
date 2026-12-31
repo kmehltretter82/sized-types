@@ -4,6 +4,12 @@ Sound type-based termination, modular size-change inference, and computational c
 
 ---
 
+## Constructing (Co)inductive Types via Large Sizes
+
+The [FSCD 2026 formalization](missions/large-sizes/README.md) uses the revised
+Prove2Me definitions. The assembly core and the categorical milestone have
+checked proofs. The full consistency and encoding theorem is open.
+
 ## Highlights & Current Status
 
 ### 1. Complete Mechanization of Nisht & Abel (2024) (`NishtAbel2024V5`) — **Proved (`0 sorry`)**
