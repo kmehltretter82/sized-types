@@ -6,10 +6,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PAPER = "LaarakkerOttenVanDenBerg2026"
 SOLUTIONS = ROOT / "Solutions" / PAPER
+QUANTIFIERS = [
+    "Pull", "PathSubstitution", "Equivalence", "Interchange", "Naturality",
+    "ProductUniversal", "SmallElimination",
+]
 PARTS = {
-    "proposition_2": [
-        "Pull", "PathSubstitution", "Equivalence", "Interchange", "Naturality",
-        "ProductUniversal", "SmallElimination", "SumContext", "SumExistential",
+    "proposition_2": QUANTIFIERS + ["SumContext", "SumExistential"],
+    "proposition_3": QUANTIFIERS + [
+        "Retraction", "SizeIndependence", "ConstantExistential", "UniversalPath",
+        "ConstantUniversal",
     ],
     "core_soundness": ["Recursion", "Extensionality", "Core"],
     "parametricity": [
@@ -18,6 +23,7 @@ PARTS = {
     ],
 }
 PROOFS = {
+    "proposition_3": "T.proposition_3",
     "proposition_2": "T.proposition_2",
     "core_soundness": "core_soundness",
     "parametricity": "⟨Realization.laws, Realization.laws_natural⟩",

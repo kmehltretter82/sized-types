@@ -34,7 +34,9 @@ To reproduce the standalone Prove2Me solutions from the checked modules, run
 python3 missions/large-sizes/bundle.py core_soundness > /tmp/LargeSizesCore.lean
 python3 missions/large-sizes/bundle.py parametricity > /tmp/LargeSizesParametricity.lean
 python3 missions/large-sizes/bundle.py proposition_2 > /tmp/LargeSizesProp2.lean
+python3 missions/large-sizes/bundle.py proposition_3 > /tmp/LargeSizesProp3.lean
 lake env lean -DautoImplicit=false /tmp/LargeSizesProp2.lean
+lake env lean -DautoImplicit=false /tmp/LargeSizesProp3.lean
 lake env lean -DautoImplicit=false /tmp/LargeSizesCore.lean
 lake env lean -DautoImplicit=false /tmp/LargeSizesParametricity.lean
 ```
@@ -51,7 +53,7 @@ equivalences and their substitution laws. The abstract part applies the
 polynomial corollaries of Theorems 11 and 23. These two theorems are the
 remaining open dependencies of this reduction.
 
-The remaining mission milestones are Lemma 1, Propositions 2–3, the sized
+The four remaining mission milestones are Lemma 1, the sized
 inductive construction (Lemmas 7–8 and Proposition 10), Theorem 11 and
 Theorem 23. The concrete model's extensional identity proofs cannot be
 used to assume proof irrelevance in those abstract theorems.
@@ -101,7 +103,28 @@ core theory, including the case of an empty small domain.
   uses elimination into small motives to produce the arrows, homotopies
   and the triangle between paths. This proof uses only `propext`.
 
-[QuantifierReduction.lean](QuantifierReduction.lean) is the accepted reduction
-`d1ab2440-1d1a-4184-bc32-9a4939f85623` of the joint milestone. Proposition 3
-is the remaining dependency. It concerns a fixed small type in an arbitrary
-context and assumes the additional parametricity rules.
+## Quantification of a fixed small type
+
+Prove2Me accepted **Proposition 3** in submission
+`e1d363d4-18d6-46c3-9fb9-97d36074e613`. The joint milestone for Propositions
+2 and 3 is **proved**. Its [reduction](QuantifierReduction.lean)
+`d1ab2440-1d1a-4184-bc32-9a4939f85623` has no open dependencies.
+
+[SizeIndependence.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/SizeIndependence.lean)
+applies existential parametricity over products to the empty domain.
+This gives a path between the results of any two size evaluations in a
+fixed small type, even after changing the ambient context. Of the four
+parametricity axioms, the proof uses only `existsPi`.
+
+* [ConstantExistential.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/ConstantExistential.lean)
+  projects away the size and reinserts zero.
+* [ConstantUniversal.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/ConstantUniversal.lean)
+  evaluates at zero and constructs a constant section.
+  [UniversalPath.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/UniversalPath.lean)
+  lifts pointwise paths to the small universal quantifier via function
+  extensionality for the large product.
+
+In both cases one inverse law computes strictly. For the other,
+[Retraction.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/Retraction.lean)
+transports a path together with its triangle witness. This supplies both
+half-adjoint equivalences without assuming uniqueness of identity proofs.
