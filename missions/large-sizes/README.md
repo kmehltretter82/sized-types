@@ -54,7 +54,7 @@ polynomial corollaries of Theorems 11 and 23. These two theorems are the
 remaining open dependencies of this reduction.
 
 The four remaining mission milestones are Lemma 1, the sized
-inductive construction (Lemmas 7–8 and Proposition 10), Theorem 11 and
+inductive construction (only Lemma 7 remains), Theorem 11 and
 Theorem 23. The concrete model's extensional identity proofs cannot be
 used to assume proof irrelevance in those abstract theorems.
 
@@ -128,3 +128,26 @@ In both cases one inverse law computes strictly. For the other,
 [Retraction.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/Retraction.lean)
 transports a path together with its triangle witness. This supplies both
 half-adjoint equivalences without assuming uniqueness of identity proofs.
+
+## Sized inductive algebras
+
+Prove2Me accepted [the functoriality theorem](../../Solutions/LaarakkerOttenVanDenBerg2026/InductiveFunctoriality.lean)
+in submission `40551c93-d4a8-40ba-abc9-ecd327d0241f`. It proves six of the
+seven claims in `InductiveInfrastructure` for any core theory. The
+[accepted reduction](InductiveReduction.lean) `86f9c38a-f263-4f6c-9592-94ab8fa1a171`
+has just one open dependency, Lemma 7.
+
+| Claim | Checked result |
+| --- | --- |
+| Proposition 4 | [Diamond](../../Solutions/LaarakkerOttenVanDenBerg2026/Diamond.lean) proves the bounded existential identity and composition laws. [WildAction](../../Solutions/LaarakkerOttenVanDenBerg2026/WildAction.lean) specializes the generic laws of a wild functor and proves the laws for the composite. |
+| Lemma 8 | [ConstantAction](../../Solutions/LaarakkerOttenVanDenBerg2026/ConstantAction.lean) proves the two internal arrow laws. [ConstantLift](../../Solutions/LaarakkerOttenVanDenBerg2026/ConstantLift.lean) uses naturality of extraction to construct the required square for each full algebra morphism. |
+| Proposition 10 | [ExistentialLaws](../../Solutions/LaarakkerOttenVanDenBerg2026/ExistentialLaws.lean) proves both arrow laws. [ExistentialLift](../../Solutions/LaarakkerOttenVanDenBerg2026/ExistentialLift.lean) uses naturality of the canonical map and the inverse selected by the internally quantified weak-commutation witness. |
+
+Both lifts compute the prescribed underlying arrow. The proofs use the internal
+identity type throughout. The standalone proof depends only on `propext` and
+`Quot.sound`. Reproduce it from the repository root with
+
+```sh
+python3 missions/large-sizes/bundle.py sized_inductive_functoriality > /tmp/SizedFunctoriality.lean
+lake env lean -DautoImplicit=false /tmp/SizedFunctoriality.lean
+```

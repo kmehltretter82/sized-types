@@ -10,7 +10,27 @@ QUANTIFIERS = [
     "Pull", "PathSubstitution", "Equivalence", "Interchange", "Naturality",
     "ProductUniversal", "SmallElimination",
 ]
+
+
+def dependencies(root):
+    """List local modules in import order, sharing common prerequisites."""
+    ordered = []
+    prefix = f"import Solutions.{PAPER}."
+
+    def visit(name):
+        if name in ordered:
+            return
+        for line in (SOLUTIONS / f"{name}.lean").read_text().splitlines():
+            if line.startswith(prefix):
+                visit(line.removeprefix(prefix))
+        ordered.append(name)
+
+    visit(root)
+    return ordered
+
+
 PARTS = {
+    "sized_inductive_functoriality": dependencies("InductiveFunctoriality"),
     "proposition_2": QUANTIFIERS + ["SumContext", "SumExistential"],
     "proposition_3": QUANTIFIERS + [
         "Retraction", "SizeIndependence", "ConstantExistential", "UniversalPath",
@@ -23,6 +43,7 @@ PARTS = {
     ],
 }
 PROOFS = {
+    "sized_inductive_functoriality": "T.inductive_functoriality",
     "proposition_3": "T.proposition_3",
     "proposition_2": "T.proposition_2",
     "core_soundness": "core_soundness",
@@ -31,7 +52,7 @@ PROOFS = {
 
 
 def bundle(name):
-    abstract = name.startswith("proposition_")
+    abstract = name not in ("core_soundness", "parametricity")
     theorem = name if abstract else f"assembly_{name}"
     target = ROOT / "uploads" / "revision2" / f"Thm_{PAPER}_V2_{theorem}.lean"
     source = target.read_text()
@@ -44,6 +65,8 @@ def bundle(name):
         print("\n".join(line for line in lines if not line.startswith("import ")))
     scope = "Theory" if abstract else "Interpretation"
     print(f"\nopen {PAPER}.V2 {PAPER}.V2.{scope}\n")
+    if name == "sized_inductive_functoriality":
+        print("open Theory.QuantifierAdjunction")
     if abstract:
         print("universe u v w t\n")
     print("theorem solution " + statement.split(":= by sorry")[0] + ":=")
