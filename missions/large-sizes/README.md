@@ -81,3 +81,12 @@ the passage from that equation to the equality of the transported witnesses.
 [ModelFixedPoint.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/ModelFixedPoint.lean)
 closes this gap for the K1 assembly model using its proved uniqueness of
 identity proofs. The general core theory has no such rule.
+
+## Quantifier interchange
+
+[Interchange.lean](../../Solutions/LaarakkerOttenVanDenBerg2026/Interchange.lean)
+constructs the bijection on sections for the dependent product and universal
+size quantifier in Proposition 2. It also proves the context swap commutes
+with substitution. Applying the bijection and its inverse to generic
+variables gives both internal arrows. The internal half-adjoint equivalence
+proof, the existential and sum law, and Proposition 3 remain open.
