@@ -30,6 +30,7 @@ def dependencies(root):
 
 
 PARTS = {
+    "lemma_7_sized_initiality": dependencies("SolutionRetract"),
     "sized_inductive_functoriality": dependencies("InductiveFunctoriality"),
     "proposition_2": QUANTIFIERS + ["SumContext", "SumExistential"],
     "proposition_3": QUANTIFIERS + [
@@ -43,6 +44,10 @@ PARTS = {
     ],
 }
 PROOFS = {
+    "lemma_7_sized_initiality": (
+        "fun _ D ↦ T.toCoreTheory.lemma_7_of_lemma_1 D "
+        "(fun A f ↦ lemma_1_unique_fix T.toCoreTheory A f)"
+    ),
     "sized_inductive_functoriality": "T.inductive_functoriality",
     "proposition_3": "T.proposition_3",
     "proposition_2": "T.proposition_2",
@@ -58,6 +63,8 @@ def bundle(name):
     source = target.read_text()
     preamble, statement = source.split(f"theorem {theorem} ", 1)
     print(preamble.splitlines()[0])
+    if name == "lemma_7_sized_initiality":
+        print(f"import Theorems.Thm_{PAPER}_V2_lemma_1_unique_fix")
     if abstract:
         print("import Mathlib.Logic.Equiv.Defs")
     for part in PARTS[name]:

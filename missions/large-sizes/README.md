@@ -151,3 +151,23 @@ identity type throughout. The standalone proof depends only on `propext` and
 python3 missions/large-sizes/bundle.py sized_inductive_functoriality > /tmp/SizedFunctoriality.lean
 lake env lean -DautoImplicit=false /tmp/SizedFunctoriality.lean
 ```
+
+### Lemma 7 and fixed-point uniqueness
+
+Prove2Me accepted reduction `d5082267-cee1-4fa4-a1af-7d1ebf74d947` of Lemma 7
+to Lemma 1. [InitialFold](../../Solutions/LaarakkerOttenVanDenBerg2026/InitialFold.lean)
+constructs the fold into every sized target using the actual bound proof
+from each existential pair. [FoldUniqueness](../../Solutions/LaarakkerOttenVanDenBerg2026/FoldUniqueness.lean)
+identifies the underlying arrows of any two morphisms without assuming Lemma 1.
+
+[SolutionRetract](../../Solutions/LaarakkerOttenVanDenBerg2026/SolutionRetract.lean)
+proves that the complete morphism type is a retract of the type of solutions
+of the fold equation. This includes the proofs of the commuting squares.
+The contraction of the latter type supplied by Lemma 1 therefore suffices.
+The local theorem `inductive_infrastructure_of_lemma_1` makes the dependency
+an explicit hypothesis. The command below produces the platform reduction
+with an import of the mission statement for Lemma 1.
+
+```sh
+python3 missions/large-sizes/bundle.py lemma_7_sized_initiality > /tmp/SizedInitial.lean
+```

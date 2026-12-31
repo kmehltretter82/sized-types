@@ -2,7 +2,7 @@ import Solutions.LaarakkerOttenVanDenBerg2026.SumExistential
 import Solutions.LaarakkerOttenVanDenBerg2026.ConstantUniversal
 import Solutions.LaarakkerOttenVanDenBerg2026.Category
 import Solutions.LaarakkerOttenVanDenBerg2026.ModelFixedPoint
-import Solutions.LaarakkerOttenVanDenBerg2026.InductiveFunctoriality
+import Solutions.LaarakkerOttenVanDenBerg2026.SolutionRetract
 
 /-! Checked results for the V2 mission, independent of all open statements. -/
 
@@ -30,3 +30,8 @@ open LaarakkerOttenVanDenBerg2026.V2
 #print axioms Theory.CoreTheory.exists_lift
 #print axioms Theory.CoreTheory.inductive_functoriality
 #print axioms Theory.CoreTheory.infrastructure_of_initiality
+#print axioms Theory.CoreTheory.sized_fold
+#print axioms Theory.CoreTheory.mu_arrow_unique
+#print axioms Theory.CoreTheory.solution_retract
+#print axioms Theory.CoreTheory.lemma_7_of_lemma_1
+#print axioms Theory.CoreTheory.inductive_infrastructure_of_lemma_1
