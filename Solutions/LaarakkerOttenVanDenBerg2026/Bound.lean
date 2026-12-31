@@ -72,7 +72,7 @@ theorem forget_map {B : Omega1 → PER} {i : Omega1} {m n : ℕ}
     forget (fun j a b e ↦ ex_intro j (by
       simpa only [forget, Nat.unpair_pair] using e.choose_spec.2.2)) h
 
-private theorem replace_guard {j i : Omega1} {a : (sizeLePER j i).Quotient} {m : ℕ}
+theorem replace_guard {j i : Omega1} {a : (sizeLePER j i).Quotient} {m : ℕ}
     (h : (sizeLePER j i).realises m a) (n : ℕ) : (sizeLePER j i).realises n a :=
   ⟨h.choose, (((sizeLePER j i).classOf_eq_iff (m := n) (n := m) h.choose h.choose).mpr h.choose).trans h.choose_spec⟩
 
@@ -89,7 +89,7 @@ theorem insert_forget {B : Omega1 → PER} {i : Omega1} {m : ℕ}
     (by simpa only [insert, forget, Nat.unpair_pair] using
       restore (B := B j) (i := i) (j := sizeSucc j) (m := m.unpair.2) hx.choose)
 
-private theorem insert_rel {B : Omega1 → PER} {i j : Omega1} {m n : ℕ}
+theorem insert_rel {B : Omega1 → PER} {i j : Omega1} {m n : ℕ}
     (hj : (sizeSucc j).val ≤ i.val) (h : (B j).rel m.unpair.2 n.unpair.2) :
     (boundedEx B i).rel (insert m) (insert n) :=
   ex_intro (B := fun k ↦ smallSigmaPER (sizeLePER (sizeSucc k) i) (fun _ ↦ B k)) j

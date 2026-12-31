@@ -23,6 +23,19 @@ match the platform definitions. This target imports no open theorem templates.
 | [Extensionality](../../Solutions/LaarakkerOttenVanDenBerg2026/Extensionality.lean) | The canonical dependent happly map in the assembly model is a half-adjoint equivalence stable under substitution. Identity reflection is used only in this model. |
 | [Core](../../Solutions/LaarakkerOttenVanDenBerg2026/Core.lean) | These operations form a consistent core with all the prescribed interpretations. Prove2Me accepted proof `c03f8995-2bf8-4970-9ae4-5022bfa804b1`. |
 | [Bound](../../Solutions/LaarakkerOttenVanDenBerg2026/Bound.lean) | One countable bound suffices for a small family of existential PERs. It gives a uniform tracked isomorphism for the dependent product law, including nonmonotone families. |
+| [Quantifiers](../../Solutions/LaarakkerOttenVanDenBerg2026/Quantifiers.lean) | The three remaining PER isomorphisms have uniform trackers, including the partially defined operation that samples a universal section at zero. |
+| [Realization](../../Solutions/LaarakkerOttenVanDenBerg2026/Realization.lean) and [Existential](../../Solutions/LaarakkerOttenVanDenBerg2026/Existential.lean) | The four specific maps from the mission definitions act on realizers by the programs proved correct above. |
+| [Stable](../../Solutions/LaarakkerOttenVanDenBerg2026/Stable.lean) and [Parametricity](../../Solutions/LaarakkerOttenVanDenBerg2026/Parametricity.lean) | Uniform inverses give internal half-adjoint equivalences, including the coherence witnesses and their substitution laws. |
+| [Model](../../Solutions/LaarakkerOttenVanDenBerg2026/Model.lean) | The resulting parametric theory realizes all the prescribed operations and is consistent. This proves the first conjunct of the mission goal. |
+
+To reproduce the standalone Prove2Me solutions from the checked modules, run
+
+```sh
+python3 missions/large-sizes/bundle.py core_soundness > /tmp/LargeSizesCore.lean
+python3 missions/large-sizes/bundle.py parametricity > /tmp/LargeSizesParametricity.lean
+lake env lean -DautoImplicit=false /tmp/LargeSizesCore.lean
+lake env lean -DautoImplicit=false /tmp/LargeSizesParametricity.lean
+```
 
 ## Main theorem
 
@@ -33,8 +46,7 @@ from the checked proof build.
 
 The model part combines core soundness with the four canonical parametricity
 equivalences and their substitution laws. The abstract part applies the
-polynomial corollaries of Theorems 11 and 23. A PER isomorphism alone does
-not identify an internal canonical map or its reindexing behavior.
+polynomial corollaries of Theorems 11 and 23.
 
 The remaining mission milestones are Lemma 1, Propositions 2–3, the sized
 inductive construction (Lemmas 7–8 and Proposition 10), Theorem 11 and
